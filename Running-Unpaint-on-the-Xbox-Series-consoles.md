@@ -1,5 +1,3 @@
-# Running Unpaint on the Xbox Series consoles
-
 ## Introduction
 
 Generative AI is envisioned to play a key role in the future of game development. It is already used for content generation to a degree, but further changes will come when games will run generative AI in real-time while the game is running, unlocking many new possibilities.
