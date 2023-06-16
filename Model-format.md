@@ -1,5 +1,3 @@
-# Model format
-
 Unpaint accepts Stable Diffusion models in the ONNX format. Each model must contain the following files:
 
 | Path | Role |
