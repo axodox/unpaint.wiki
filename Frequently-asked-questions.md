@@ -18,3 +18,23 @@ Even the most simple Stable Diffusion images are generated using an involved, mu
 - **Decoding VAE**: to increase efficiency, images are encoded into so-called _latent space__. Latent space allows processing images at a much lower resolution, where each value represents a block of pixels in the final image. VAE stands for Variadic Auto Encoder, a type of neural network which has been trained to compress and decompress images with minimal visual changes.
 
 Each of these steps uses a different kind of model (neural network) with a different set of weights, where inputs and outputs are to be in a specific format for each step to work, while several mathematical transformations must be performed between steps. These image-generation pipelines are implemented by Unpaint.
+
+## What is the safety prompt / checker and why do we need them?
+
+> As a precaution to avoid vandalism these options cannot be disabled in Unpaint right now.
+
+Stable Diffusion models were trained on billions of images collected from the Internet. Due to the sheer size of the data required for training, it was not possible to verify each image by humans at the time. As such some of these images include data which is generally considered inappropriate, such as images displaying nudity or adult content. As models were trained on these images they have learned these visual concepts and can reproduce them as well.
+
+Without any safeguards these outputs are produced even when the user did not ask for them explicitly - for example, a non-descriptive prompt like `something` or `picture` can produce explicit content time-to-time.
+
+To combat this behavior Unpaint provides two mechanisms as of now:
+- The **safety prompt** option adds some keywords to the negative prompts, such as `nsfw` and `nudity`. This helps to guide the models away from unintended content.
+- The **safety checker** option performs a safety check after the image is generated, but before displayed to the user or saved to disk. It validates that the image contains no inappropriate content.
+
+These two options work best together: safety prompt helps to avoid hitting the safety checker randomly.
+
+Some additional notes:
+
+> The safety checker is not 100% perfect, and will sometimes flag images which are safe and might allow a more convoluted unsafe result to pass through. This is due to the limitation of the current technology and will improve in the future.
+
+> Output will be randomly flagged as it gets more similar to inappropriate images, e.g. a safe beach scene or the average lingerie commercial might be flagged by the system.
