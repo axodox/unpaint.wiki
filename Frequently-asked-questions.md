@@ -6,7 +6,7 @@ For example the prompt `a lone pine tree on a hill` can be drawn by Stable Diffu
 
 As Stable Diffusion is open-source there are a large number of Stable Diffusion models which have been specialized in certain areas, such as generating high-quality landscapes, comic book style art or realistic character designs.
 
-Unpaint itself does not contain any Stable Diffusion model - and as such it cannot draw images by itself, for that we must provide a valid Stable Diffusion model which Unpaint can load.
+Unpaint itself does not contain any Stable Diffusion model - and as such it cannot draw images by itself, for that you must provide a valid Stable Diffusion model which Unpaint can load.
 
 ## If Stable Diffusion models draw the images, what does Unpaint do?
 

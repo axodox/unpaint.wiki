@@ -4,7 +4,9 @@
 
 To generate images with Unpaint, you will need to install a Stable Diffusion model.
 
-Some useful links:
+Most models on the Internet are provided in `.ckpt` and `.safetensors` files, however these are not directly usable in Unpaint, but have to be converted into the `.onnx` format first. This guide walks you through the process of doing that.
+
+Some related questions:
 
 - [What are Stable Diffusion models and why do I need them?](https://github.com/axodox/unpaint/wiki/Frequently-asked-questions#what-are-stable-diffusion-models-and-why-do-i-need-them)
 
