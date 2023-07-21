@@ -73,9 +73,54 @@ Follow the following steps to convert a model to the ONNX format expected by Unp
 
 > _Tip_: many models do not have VAE included and the system falls back to the original VAE shipped with Stable Diffusion, this is however known to exhibit blurrier output and artifacts (such as blue spots) on many of the generated images. To avoid this you may use this [updated version](https://huggingface.co/stabilityai/sd-vae-ft-mse) of the VAE. To do this this, you may clone the target model, overwrite the contents of the `vae_decoder` folder with the above VAE, and run the above process on the local directory by specifying `.\your_model_here` as the model id.
 
+## ControlNet support
+
+ControlNet allows guide the image generation using an input image - also called a condition image. You can read more about the topic [here](https://github.com/lllyasviel/ControlNet).
+
+As a model author to use ControlNet you need two things:
+- A ControlNet enabled StableDiffusion model which can generate the latent image.
+- A ControlNet model which uses a condition image to drive StableDiffusion, these come in many forms depending on the input they accept, such as depth, edge, normals, OpenPose skeletons etc.
+
+The below sections describe how to convert these respectively to ONNX.
+
+## Creating ControlNet enabled Stable Diffusion models
+
+To make your model ControlNet enabled it is necessary to use a different input configuration for the U-net model, so the output of the ControlNet model can be pipelined into Stable Diffusion.
+
+To do this:
+- add [my fork of Olive](https://github.com/axodox/Olive) as a remote to your existing olive repository
+- checkout the `unpaint` branch
+- go to the folder `\examples\directml\stable_diffusion` folder
+- activate your conda environment as described above
+- open `config_unet_controlnet.json`, and specify the model you would like to convert at `model_path`
+- run `convert_controlnet.py`
+- find the output `model.onnx` in newest subfolder of `.\cache\models\`
+- create a directory named `controlnet` in your model directory, and put the `model.onnx` in it
+
+Now you can use ControlNet with your model.
+
+## Converting ControlNet models to ONNX
+
+> Please note that currently ControlNet models are always loaded by Unpaint from [this repository](https://huggingface.co/axodoxian/controlnet_onnx). If you convert a new model and want to load it, you will need to edit the source code of Unpaint, or use the [Axodox-MachineLearning](https://github.com/axodox/axodox-machinelearning) library directly in your app.
+
+The process is almost the same as above, except:
+- you need to edit `convert_controlnet.py` and change the `submodel_name` to `controlnet`
+- you use the `config_controlnet.json` to specify the model to convert
+
+You can then manually copy the resulting model into `controlnet` folder of Unpaint (you may open the current project directory in file explorer, then go two levels up and find it). You will need to edit [this file](https://github.com/axodox/unpaint/blob/main/Unpaint/ControlNetRepository.cpp) to expose the model on Unpaint UI.
+
 ## Importing a converted model into Unpaint
 
 Open the Model Library in Unpaint and press the _Import model from disk_ option, then select the output directory generated above.
+
+## Troubleshooting
+
+If your converted model fails to work:
+- Check our [reference conversion](https://huggingface.co/axodoxian/stable_diffusion_onnx), by supplying `axodoxian/stable_diffusion_onnx` on the model library page of Unpaint. If this model works, you can rule out hardware compatibility and software issues.
+- Compare the file and directory layout of your model to the reference.
+- Using [Netron](https://netron.app/), you can compare the input and output configuration to the reference model.
+
+If all fails, you can raise a question on the [discussions page](https://github.com/axodox/unpaint/discussions).
 
 ## Sharing the model
 
